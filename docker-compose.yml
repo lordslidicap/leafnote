@@ -1,0 +1,18 @@
+services:
+  leafnote:
+    build: .
+    image: leafnote:latest
+    container_name: leafnote
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - leafnote-data:/data
+    environment:
+      - LEAFNOTE_ADDR=:8080
+      - LEAFNOTE_DATA=/data/leafnote-data.json
+      # Optional: fix the first-run setup code so you don't have to read logs.
+      # - LEAFNOTE_SETUP_TOKEN=change-me
+
+volumes:
+  leafnote-data:

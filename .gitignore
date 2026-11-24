@@ -1,0 +1,13 @@
+# Build output
+/leafnote
+/leafnote.exe
+/bin/
+
+# Runtime data
+leafnote-data.json
+*.json.tmp
+.leafnote-*.tmp
+
+# OS cruft
+.DS_Store
+Thumbs.db

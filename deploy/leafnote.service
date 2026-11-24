@@ -1,0 +1,20 @@
+[Unit]
+Description=Leafnote notepad
+After=network.target
+
+[Service]
+Type=simple
+User=leafnote
+Group=leafnote
+WorkingDirectory=/var/lib/leafnote
+ExecStart=/usr/local/bin/leafnote -addr 127.0.0.1:8080 -data /var/lib/leafnote/leafnote-data.json
+# Optional: fix the first-run setup code instead of reading the journal.
+# Environment=LEAFNOTE_SETUP_TOKEN=your-secret-code
+# Enable once you are serving over HTTPS:
+# Environment=LEAFNOTE_SECURE_COOKIES=true
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
