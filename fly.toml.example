@@ -1,0 +1,32 @@
+# Fly.io config template.
+#
+#  1. Install the CLI:  iwr https://fly.io/install.ps1 -useb | iex
+#  2. fly auth signup     (or `fly auth login`)
+#  3. cd into this repo and run:  fly launch
+#       - pick a name + region, say NO to a Postgres database.
+#     This generates a real fly.toml with a globally-unique app name.
+#  4. Create the volume:  fly volumes create leafnote_data --size 1
+#  5. Merge the [env] and [[mounts]] sections below into fly.toml.
+#  6. fly deploy
+#  7. Get the setup code:  fly logs   (or set LEAFNOTE_SETUP_TOKEN below)
+#
+app = "leafnote-app"          # change to your globally-unique name
+primary_region = "iad"        # run `fly regions list` and pick one near you
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  LEAFNOTE_DATA = "/data/leafnote-data.json"
+  LEAFNOTE_ADDR = ":8080"
+  LEAFNOTE_SECURE_COOKIES = "true"
+  # LEAFNOTE_SETUP_TOKEN = "a-strong-secret-you-choose"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false   # keep it online 24/7
+
+[[mounts]]
+  source = "leafnote_data"
+  destination = "/data"

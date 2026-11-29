@@ -1,0 +1,24 @@
+# Render Blueprint — deploy Leafnote on Render in one step:
+#   Dashboard -> New + -> Blueprint -> connect this repository.
+# Render auto-creates the web service, the 1GB persistent disk, and env vars.
+#
+# IMPORTANT: also add a secret env var in the Render dashboard:
+#   LEAFNOTE_SETUP_TOKEN  =  <a strong secret you choose>
+# (or leave it unset and read the randomly-generated setup code from the Logs.)
+services:
+  - type: web
+    name: leafnote
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: LEAFNOTE_DATA
+        value: /data/leafnote-data.json
+      - key: LEAFNOTE_ADDR
+        value: ":8080"
+      - key: LEAFNOTE_SECURE_COOKIES
+        value: "true"
+    disk:
+      name: leafnote-data
+      mountPath: /data
+      sizeGB: 1
